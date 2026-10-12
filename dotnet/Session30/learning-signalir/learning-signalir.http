@@ -1,0 +1,6 @@
+@learning_signalir_HostAddress = http://localhost:5049
+
+GET {{learning_signalir_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
