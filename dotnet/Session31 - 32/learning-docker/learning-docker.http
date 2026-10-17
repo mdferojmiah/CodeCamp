@@ -1,0 +1,35 @@
+@learning_docker_HostAddress = http://localhost:8080
+
+###
+
+GET {{learning_docker_HostAddress}}/todos
+Accept: application/json
+
+###
+GET {{learning_docker_HostAddress}}/todos/1
+Accept: application/json
+
+###
+POST {{learning_docker_HostAddress}}/todos
+Content-Type: application/json
+
+{
+    "title": "Learning Docker"
+}
+
+###
+PUT {{learning_docker_HostAddress}}/todos/2
+Content-Type: application/json
+
+{
+    "title": "Docker 2"
+}
+
+###
+PATCH {{learning_docker_HostAddress}}/todos/2/complete
+Accept: application/json
+
+
+###
+DELETE {{learning_docker_HostAddress}}/todos/1
+Accept: application/json
