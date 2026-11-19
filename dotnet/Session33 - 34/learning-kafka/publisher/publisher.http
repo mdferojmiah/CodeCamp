@@ -1,0 +1,15 @@
+@publisher_HostAddress = http://localhost:5169
+
+GET {{publisher_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{publisher_HostAddress}}/api/logs HTTP/1.1
+Content-Type: application/json
+
+{
+    "level": "INFO",
+    "service": "PublisherService",
+    "message": "the service is running"
+}
