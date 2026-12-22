@@ -1,0 +1,76 @@
+@baseUrl = http://localhost:5097/api/todos
+@todoId = 00000000-0000-0000-0000-000000000001
+
+### List todos
+GET {{baseUrl}}?isCompleted=false&priority=Medium
+Accept: application/json
+
+### Search todos
+GET {{baseUrl}}/search?query=learn
+Accept: application/json
+
+### Get a todo
+GET {{baseUrl}}/{{todoId}}
+Accept: application/json
+
+### Create a todo
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Learn ASP.NET Core",
+  "description": "Build a todo API",
+  "priority": "High",
+  "dueDate": "2026-12-01T00:00:00Z"
+}
+
+### Create todos in bulk
+POST {{baseUrl}}/bulk
+Content-Type: application/json
+
+[
+  {
+    "title": "Write API tests",
+    "priority": "Medium"
+  },
+  {
+    "title": "Review the implementation",
+    "priority": "Low"
+  }
+]
+
+### Update a todo
+PATCH {{baseUrl}}/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "Learn ASP.NET Core Web API",
+  "isCompleted": true
+}
+
+### Toggle completion
+PATCH {{baseUrl}}/{{todoId}}/complete
+
+### Update priority
+PATCH {{baseUrl}}/{{todoId}}/priority
+Content-Type: application/json
+
+{
+  "priority": "High"
+}
+
+### Delete a todo
+DELETE {{baseUrl}}/{{todoId}}
+
+### Delete todos in bulk
+POST {{baseUrl}}/bulk-delete
+Content-Type: application/json
+
+{
+  "ids": [
+    "{{todoId}}"
+  ]
+}
+
+### Archive overdue todos
+POST {{baseUrl}}/archive-overdue
